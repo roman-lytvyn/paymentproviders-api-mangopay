@@ -1,0 +1,36 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Mangopay.Models;
+
+public class IBANBankAccountResponse
+{
+    [JsonProperty("OwnerAddress")]
+    public Address? OwnerAddress { get; set; }
+
+    [JsonProperty("IBAN")]
+    public string? IBAN { get; set; }
+
+    [JsonProperty("BIC")]
+    public string? BIC { get; set; }
+
+    [JsonProperty("UserId")]
+    public string? UserId { get; set; }
+
+    [JsonProperty("OwnerName")]
+    public string? OwnerName { get; set; }
+
+    [JsonProperty("Type")]
+    public string? Type { get; set; }
+
+    [JsonProperty("Id")]
+    public string? Id { get; set; }
+
+    [JsonProperty("Tag")]
+    public string? Tag { get; set; }
+
+    [JsonProperty("CreationDate")]
+    public long? CreationDate { get; set; }
+
+    [JsonProperty("Active")]
+    public bool? Active { get; set; }
+}
