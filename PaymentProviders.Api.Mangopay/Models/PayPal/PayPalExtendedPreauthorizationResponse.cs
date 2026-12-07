@@ -96,7 +96,7 @@ public class PayPalExtendedPreauthorizationResponse
     public string? Culture { get; set; }
 
     [JsonProperty("Billing")]
-    public object? Billing { get; set; }
+    public dynamic? Billing { get; set; }
 
     [JsonProperty("RedirectURL")]
     public string? RedirectURL { get; set; }

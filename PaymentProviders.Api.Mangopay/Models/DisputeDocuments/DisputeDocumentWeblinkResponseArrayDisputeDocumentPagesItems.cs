@@ -6,5 +6,5 @@ namespace PaymentProviders.Api.Mangopay.Models;
 public class DisputeDocumentWeblinkResponseArrayDisputeDocumentPagesItems
 {
     [JsonProperty("Object (Page)")]
-    public Dictionary<string, object>? ObjectPage { get; set; }
+    public Dictionary<string, dynamic>? ObjectPage { get; set; }
 }

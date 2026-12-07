@@ -27,7 +27,7 @@ public sealed partial class DisputeDocumentsService
     public Task<MangopayResponse<ListAllDisputeDocumentsResponse>> ListDisputeDocumentsAsync(DisputeDocumentsListDisputeDocumentsOptions? options = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.DisputeDocumentsApi.ListDisputeDocuments(MangopayQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<Dictionary<string, object>>> CreateDisputeDocumentPageAsync(string disputeId, string disputeDocumentId, UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task<MangopayResponse<Dictionary<string, dynamic>>> CreateDisputeDocumentPageAsync(string disputeId, string disputeDocumentId, UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.DisputeDocumentsApi.CreateDisputeDocumentPage(disputeId, disputeDocumentId, request, _transport.Headers(requestOptions), cancellationToken));
 
     public Task<MangopayResponse<DisputeDocumentWeblinkResponse>> CreateWeblinkToViewDisputeDocumentPagesAsync(string disputeDocumentId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

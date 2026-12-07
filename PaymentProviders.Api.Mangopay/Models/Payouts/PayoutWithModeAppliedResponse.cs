@@ -17,7 +17,7 @@ public class PayoutWithModeAppliedResponse
     public string? AuthorId { get; set; }
 
     [JsonProperty("CreditedUserId")]
-    public object? CreditedUserId { get; set; }
+    public dynamic? CreditedUserId { get; set; }
 
     [JsonProperty("DebitedFunds")]
     public PayoutWithModeAppliedResponseDebitedFunds? DebitedFunds { get; set; }
@@ -47,7 +47,7 @@ public class PayoutWithModeAppliedResponse
     public string? Nature { get; set; }
 
     [JsonProperty("CreditedWalletId")]
-    public object? CreditedWalletId { get; set; }
+    public dynamic? CreditedWalletId { get; set; }
 
     [JsonProperty("DebitedWalletId")]
     public string? DebitedWalletId { get; set; }

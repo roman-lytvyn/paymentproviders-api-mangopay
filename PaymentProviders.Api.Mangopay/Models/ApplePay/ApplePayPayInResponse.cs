@@ -87,16 +87,16 @@ public class ApplePayPayInResponse
     public string? StatementDescriptor { get; set; }
 
     [JsonProperty("BrowserInfo")]
-    public Dictionary<string, object>? BrowserInfo { get; set; }
+    public Dictionary<string, dynamic>? BrowserInfo { get; set; }
 
     [JsonProperty("IpAddress")]
     public string? IpAddress { get; set; }
 
     [JsonProperty("Billing")]
-    public Dictionary<string, object>? Billing { get; set; }
+    public Dictionary<string, dynamic>? Billing { get; set; }
 
     [JsonProperty("Shipping")]
-    public Dictionary<string, object>? Shipping { get; set; }
+    public Dictionary<string, dynamic>? Shipping { get; set; }
 
     [JsonProperty("Requested3DSVersion")]
     public string? Requested3DSVersion { get; set; }

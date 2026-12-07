@@ -17,7 +17,7 @@ public class CreatePayoutResponse
     public string? AuthorId { get; set; }
 
     [JsonProperty("CreditedUserId")]
-    public object? CreditedUserId { get; set; }
+    public dynamic? CreditedUserId { get; set; }
 
     [JsonProperty("DebitedFunds")]
     public CreatePayoutResponseDebitedFunds? DebitedFunds { get; set; }

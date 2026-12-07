@@ -21,5 +21,5 @@ public class ViewAnApiResponse
     public string? RequestURL { get; set; }
 
     [JsonProperty("Resource")]
-    public Dictionary<string, object>? Resource { get; set; }
+    public Dictionary<string, dynamic>? Resource { get; set; }
 }

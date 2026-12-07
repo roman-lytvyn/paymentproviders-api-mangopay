@@ -20,5 +20,5 @@ public class UpdateARecurringPayInRegistrationRequest
     public string? PaymentType { get; set; }
 
     [JsonProperty("PaymentData")]
-    public object? PaymentData { get; set; }
+    public dynamic? PaymentData { get; set; }
 }

@@ -18,6 +18,6 @@ public sealed partial class ClientService
     public Task<MangopayResponse<UpdateAClientResponse>> UpdateClientAsync(UpdateAClientRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.ClientApi.UpdateClient(request, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<Dictionary<string, object>>> UploadClientLogoAsync(UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task<MangopayResponse<Dictionary<string, dynamic>>> UploadClientLogoAsync(UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.ClientApi.UploadClientLogo(request, _transport.Headers(requestOptions), cancellationToken));
 }

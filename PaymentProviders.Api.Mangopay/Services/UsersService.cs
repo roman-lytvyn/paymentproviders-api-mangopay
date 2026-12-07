@@ -45,9 +45,9 @@ public sealed partial class UsersService
     public Task<MangopayResponse<List<ListAllUsersResponseItems>>> ListUsersAsync(UsersListUsersOptions? options = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.UsersApi.ListUsers(MangopayQuery.From(options?.ToQuery()).Values, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<Dictionary<string, object>>> CloseNaturalUserAsync(string userId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task<MangopayResponse<Dictionary<string, dynamic>>> CloseNaturalUserAsync(string userId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.UsersApi.CloseNaturalUser(userId, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<Dictionary<string, object>>> CloseLegalUserAsync(string userId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task<MangopayResponse<Dictionary<string, dynamic>>> CloseLegalUserAsync(string userId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.UsersApi.CloseLegalUser(userId, _transport.Headers(requestOptions), cancellationToken));
 }

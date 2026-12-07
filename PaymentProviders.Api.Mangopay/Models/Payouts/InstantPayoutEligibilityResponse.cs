@@ -17,7 +17,7 @@ public class InstantPayoutEligibilityResponse
     public string? AuthorId { get; set; }
 
     [JsonProperty("CreditedUserId")]
-    public object? CreditedUserId { get; set; }
+    public dynamic? CreditedUserId { get; set; }
 
     [JsonProperty("DebitedFunds")]
     public InstantPayoutEligibilityResponseDebitedFunds? DebitedFunds { get; set; }

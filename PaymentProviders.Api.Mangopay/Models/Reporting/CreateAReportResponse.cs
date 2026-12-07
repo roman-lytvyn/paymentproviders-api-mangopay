@@ -48,7 +48,7 @@ public class CreateAReportResponse
     public long? BeforeDate { get; set; }
 
     [JsonProperty("Filters")]
-    public Dictionary<string, object>? Filters { get; set; }
+    public Dictionary<string, dynamic>? Filters { get; set; }
 
     [JsonProperty("Columns")]
     public List<CreateAReportResponseColumnsItems>? Columns { get; set; }

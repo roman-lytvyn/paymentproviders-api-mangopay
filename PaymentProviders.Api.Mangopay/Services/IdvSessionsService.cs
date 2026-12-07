@@ -21,7 +21,7 @@ public sealed partial class IdvSessionsService
     public Task<MangopayResponse<ViewAnIDVSessionResponse>> GetIdvSessionAsync(string idvSessionId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.IdvSessionsApi.GetIdvSession(idvSessionId, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<RetryPscSessionResponse>> RetryPscSessionAsync(string idvSessionId, string pscId, Dictionary<string, object>? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+    public Task<MangopayResponse<RetryPscSessionResponse>> RetryPscSessionAsync(string idvSessionId, string pscId, Dictionary<string, dynamic>? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.IdvSessionsApi.RetryPscSession(idvSessionId, pscId, request, _transport.Headers(requestOptions), cancellationToken));
 
     public Task<MangopayResponse<List<PSCSessionListItem>>> ListPscSessionsUserAsync(string userId, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>

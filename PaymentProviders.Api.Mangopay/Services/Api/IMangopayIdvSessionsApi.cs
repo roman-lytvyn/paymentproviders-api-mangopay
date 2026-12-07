@@ -18,7 +18,7 @@ internal interface IMangopayIdvSessionsApi
     Task<ApiResponse<ViewAnIDVSessionResponse>> GetIdvSession(string idvSessionId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Put("/v2.01/identity-verifications/{idvSessionId}/pscs/{pscId}/retry")]
-    Task<ApiResponse<RetryPscSessionResponse>> RetryPscSession(string idvSessionId, string pscId, [Body] Dictionary<string, object>? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<RetryPscSessionResponse>> RetryPscSession(string idvSessionId, string pscId, [Body] Dictionary<string, dynamic>? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Get("/v2.01/users/{userId}/pscs")]
     Task<ApiResponse<List<PSCSessionListItem>>> ListPscSessionsUser(string userId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
