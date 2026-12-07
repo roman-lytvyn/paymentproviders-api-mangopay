@@ -71,6 +71,7 @@ internal sealed class MangopayAuthHandler : DelegatingHandler
 			{
 				Content = new FormUrlEncodedContent(new[] { new KeyValuePair<string, string>("grant_type", "client_credentials") })
 			};
+			request.Headers.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Mangopay", typeof(MangopayAuthHandler).Assembly.GetName().Version?.ToString(3)));
 			var credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(_settings.ClientId + ":" + _settings.ApiKey));
 			request.Headers.Authorization = new AuthenticationHeaderValue("Basic", credentials);
 			var response = await base.SendAsync(request, cancellationToken).ConfigureAwait(false);

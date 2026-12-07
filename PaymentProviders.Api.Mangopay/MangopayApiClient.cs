@@ -26,6 +26,7 @@ public sealed partial class MangopayApiClient
 		HttpMessageHandler transportHandler = new MangopayAuthHandler(settings, new Uri(address), innerHandler ?? new HttpClientHandler());
 		var handler = logger != null ? new HttpLoggingHandler(logger, transportHandler) : transportHandler;
 		var httpClient = new HttpClient(handler) { BaseAddress = new Uri(address) };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Mangopay", typeof(MangopayApiClient).Assembly.GetName().Version?.ToString(3)));
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
 
