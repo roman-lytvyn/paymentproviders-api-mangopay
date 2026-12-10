@@ -8,7 +8,7 @@ public class WebhookTests
 	[TestCase("EventType=USER_ACCOUNT_ACTIVATED&RessourceId=user_m_01JQVHDG0S0TJP5KFX029211BF&Date=1743627006")]
 	public void ReadsTheQuery(string query)
 	{
-		var notification = MangopayWebhookNotification.Parse(query)!;
+		var notification = MangopayWebhookReader.Parse(query)!;
 
 		Assert.That(notification.EventType, Is.EqualTo("USER_ACCOUNT_ACTIVATED"));
 		Assert.That(notification.ResourceId, Is.EqualTo("user_m_01JQVHDG0S0TJP5KFX029211BF"));
@@ -21,15 +21,16 @@ public class WebhookTests
 	[TestCase("EventType=PAYIN_NORMAL_SUCCEEDED&RessourceId=payin-1&Date=yesterday")]
 	public void ReturnsNullForAnIncompleteQuery(string? query)
 	{
-		Assert.That(MangopayWebhookNotification.Parse(query), Is.Null);
+		Assert.That(MangopayWebhookReader.Parse(query), Is.Null);
 	}
 
 	[Test]
 	public void DecodesEscapedValues()
 	{
-		var notification = MangopayWebhookNotification.Parse("EventType=PAYIN%5FNORMAL%5FSUCCEEDED&RessourceId=a+b&Date=10")!;
+		var notification = MangopayWebhookReader.Parse("EventType=PAYIN%5FNORMAL%5FSUCCEEDED&RessourceId=a+b&Date=10")!;
 
 		Assert.That(notification.EventType, Is.EqualTo("PAYIN_NORMAL_SUCCEEDED"));
 		Assert.That(notification.ResourceId, Is.EqualTo("a b"));
 	}
 }
+

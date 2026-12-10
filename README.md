@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fmangopay?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/mangopay/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fmangopay?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/mangopay/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fmangopay%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/mangopay/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Mangopay)](https://www.nuget.org/packages/PaymentProviders.Api.Mangopay)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Mangopay)](https://www.nuget.org/packages/PaymentProviders.Api.Mangopay)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/mangopay/-/blob/main/LICENSE)
@@ -166,10 +167,11 @@ using PaymentProviders.Api.Mangopay.Webhooks;
 
 app.MapGet("/mangopay/webhooks", async (HttpRequest request) =>
 {
-    var notification = MangopayWebhookNotification.Parse(request.QueryString.Value);
+    var notification = MangopayWebhookReader.Parse(request.QueryString.Value);
     if (notification == null)
         return Results.BadRequest();
 
+    // notification.EventType is one of MangopayWebhookEventTypes
     // fetch the resource named by notification.ResourceId to confirm the event, then handle it
 
     return Results.Ok();
@@ -213,6 +215,23 @@ The unit tests need no Mangopay account:
 dotnet test PaymentProviders.Api.Mangopay.UnitTests
 ```
 
+The integration tests call the Mangopay sandbox. Provide the client id and API key of a sandbox platform through the
+`MANGOPAY_CLIENT_ID` and `MANGOPAY_API_KEY` environment variables (or a JSON file with `clientId` and `apiKey` members,
+named by `MANGOPAY_KEY_FILE`) and run:
+
+```
+dotnet test PaymentProviders.Api.Mangopay.IntegrationTests
+```
+
+Without credentials these tests are skipped. The webhook test additionally needs `WEBHOOK_INBOX_URL` and
+`WEBHOOK_INBOX_TOKEN`: it registers a hook that points at a public inbox, waits for the real delivery and fetches the
+resource the notification names.
+
+Every endpoint of the client is called, or listed with the reason in `SandboxLimits.cs`; the run writes
+`endpoints.txt` with one line per endpoint, and the endpoints badge above is built from it. Webhook event types that the
+sandbox cannot send are listed with their reason in `WebhookLimits.cs`.
+
 ## License
 
 [MIT](LICENSE)
+
