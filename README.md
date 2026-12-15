@@ -22,7 +22,11 @@ dotnet add package PaymentProviders.Api.Mangopay
 
 ## Quick start
 
-Your platform has a client id and an API key. The sandbox is the default environment. Create a wallet:
+1. Create a sandbox account in the [Mangopay Dashboard](https://dashboard.sandbox.mangopay.com/). The client id is the
+   one you choose at sign-up.
+2. In the Dashboard open Developers > API keys and generate the API key (the client password). See the
+   [Mangopay docs](https://docs.mangopay.com/).
+3. The client uses the sandbox unless you ask for production. Create a wallet:
 
 ```csharp
 using PaymentProviders.Api.Mangopay;
