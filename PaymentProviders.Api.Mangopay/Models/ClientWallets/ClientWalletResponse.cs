@@ -1,0 +1,24 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Mangopay.Models;
+
+public class ClientWalletResponse
+{
+    [JsonProperty("Balance")]
+    public ClientWalletResponseBalance? Balance { get; set; }
+
+    [JsonProperty("Currency")]
+    public string? Currency { get; set; }
+
+    [JsonProperty("FundsType")]
+    public string? FundsType { get; set; }
+
+    [JsonProperty("Id")]
+    public string? Id { get; set; }
+
+    [JsonProperty("Tag")]
+    public string? Tag { get; set; }
+
+    [JsonProperty("CreationDate")]
+    public long? CreationDate { get; set; }
+}
