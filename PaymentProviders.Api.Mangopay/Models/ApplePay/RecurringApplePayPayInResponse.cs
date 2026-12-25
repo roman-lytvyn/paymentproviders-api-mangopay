@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -84,7 +85,8 @@ public class RecurringApplePayPayInResponse
     public string? Culture { get; set; }
 
     [JsonProperty("BrowserInfo")]
-    public Dictionary<string, dynamic>? BrowserInfo { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? BrowserInfo { get; set; }
 
     [JsonProperty("IpAddress")]
     public string? IpAddress { get; set; }
@@ -111,8 +113,10 @@ public class RecurringApplePayPayInResponse
     public AuthenticationResult? AuthenticationResult { get; set; }
 
     [JsonProperty("Billing")]
-    public Dictionary<string, dynamic>? Billing { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Billing { get; set; }
 
     [JsonProperty("Shipping")]
-    public Dictionary<string, dynamic>? Shipping { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Shipping { get; set; }
 }

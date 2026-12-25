@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -96,7 +97,8 @@ public class PayPalExtendedPreauthorizationResponse
     public string? Culture { get; set; }
 
     [JsonProperty("Billing")]
-    public dynamic? Billing { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? Billing { get; set; }
 
     [JsonProperty("RedirectURL")]
     public string? RedirectURL { get; set; }

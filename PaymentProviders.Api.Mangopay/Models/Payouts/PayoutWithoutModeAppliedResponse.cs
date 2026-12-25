@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -17,7 +18,8 @@ public class PayoutWithoutModeAppliedResponse
     public string? AuthorId { get; set; }
 
     [JsonProperty("CreditedUserId")]
-    public dynamic? CreditedUserId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? CreditedUserId { get; set; }
 
     [JsonProperty("DebitedFunds")]
     public PayoutWithoutModeAppliedResponseDebitedFunds? DebitedFunds { get; set; }
@@ -47,7 +49,8 @@ public class PayoutWithoutModeAppliedResponse
     public string? Nature { get; set; }
 
     [JsonProperty("CreditedWalletId")]
-    public dynamic? CreditedWalletId { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? CreditedWalletId { get; set; }
 
     [JsonProperty("DebitedWalletId")]
     public string? DebitedWalletId { get; set; }

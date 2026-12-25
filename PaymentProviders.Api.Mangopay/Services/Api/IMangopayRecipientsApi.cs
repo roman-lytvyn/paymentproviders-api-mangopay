@@ -12,7 +12,7 @@ internal interface IMangopayRecipientsApi
     Task<ApiResponse<ViewTheSchemaForARecipientResponse>> GetRecipientSchema([Query(CollectionFormat.Multi)] IDictionary<string, object> query, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Post("/v2.01/users/{userId}/recipients/validate")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> ValidateRecipientData(string userId, [Body] ValidateDataForARecipientRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> ValidateRecipientData(string userId, [Body] ValidateDataForARecipientRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Get("/v2.01/users/{userId}/recipients")]
     Task<ApiResponse<List<RecipientListItem>>> ListRecipientsUser(string userId, [Query(CollectionFormat.Multi)] IDictionary<string, object> query, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);

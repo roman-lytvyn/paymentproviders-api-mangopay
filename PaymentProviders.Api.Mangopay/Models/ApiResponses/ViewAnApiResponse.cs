@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -21,5 +22,6 @@ public class ViewAnApiResponse
     public string? RequestURL { get; set; }
 
     [JsonProperty("Resource")]
-    public Dictionary<string, dynamic>? Resource { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Resource { get; set; }
 }

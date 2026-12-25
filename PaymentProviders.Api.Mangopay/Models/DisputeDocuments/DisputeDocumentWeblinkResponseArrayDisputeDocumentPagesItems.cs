@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
 public class DisputeDocumentWeblinkResponseArrayDisputeDocumentPagesItems
 {
     [JsonProperty("Object (Page)")]
-    public Dictionary<string, dynamic>? ObjectPage { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? ObjectPage { get; set; }
 }

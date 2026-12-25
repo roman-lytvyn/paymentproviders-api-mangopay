@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -48,7 +49,8 @@ public class CreateAReportResponse
     public long? BeforeDate { get; set; }
 
     [JsonProperty("Filters")]
-    public Dictionary<string, dynamic>? Filters { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Filters { get; set; }
 
     [JsonProperty("Columns")]
     public List<CreateAReportResponseColumnsItems>? Columns { get; set; }

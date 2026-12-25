@@ -42,8 +42,8 @@ internal interface IMangopayUsersApi
     Task<ApiResponse<List<ListAllUsersResponseItems>>> ListUsers([Query(CollectionFormat.Multi)] IDictionary<string, object> query, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Delete("/v2.01/users/natural/{userId}")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> CloseNaturalUser(string userId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> CloseNaturalUser(string userId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Delete("/v2.01/users/legal/{userId}")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> CloseLegalUser(string userId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> CloseLegalUser(string userId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 }

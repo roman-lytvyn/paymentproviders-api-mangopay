@@ -24,7 +24,7 @@ internal interface IMangopayDisputeDocumentsApi
     Task<ApiResponse<ListAllDisputeDocumentsResponse>> ListDisputeDocuments([Query(CollectionFormat.Multi)] IDictionary<string, object> query, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Post("/v2.01/disputes/{disputeId}/documents/{disputeDocumentId}/pages")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> CreateDisputeDocumentPage(string disputeId, string disputeDocumentId, [Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> CreateDisputeDocumentPage(string disputeId, string disputeDocumentId, [Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Post("/v2.01/dispute-documents/{disputeDocumentId}/consult")]
     Task<ApiResponse<DisputeDocumentWeblinkResponse>> CreateWeblinkToViewDisputeDocumentPages(string disputeDocumentId, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);

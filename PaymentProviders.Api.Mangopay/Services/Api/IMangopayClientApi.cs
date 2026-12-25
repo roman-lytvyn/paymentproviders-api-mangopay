@@ -15,5 +15,5 @@ internal interface IMangopayClientApi
     Task<ApiResponse<UpdateAClientResponse>> UpdateClient([Body] UpdateAClientRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Put("/v2.01/clients/logo")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> UploadClientLogo([Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> UploadClientLogo([Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 }

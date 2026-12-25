@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using PaymentProviders.Api.Mangopay.Transport;
 
 namespace PaymentProviders.Api.Mangopay.Models;
 
@@ -59,5 +60,6 @@ public class CreateARecurringPayInRegistrationRequest
     public string? PaymentType { get; set; }
 
     [JsonProperty("PaymentData")]
-    public dynamic? PaymentData { get; set; }
+    [JsonConverter(typeof(FlexibleStringConverter))]
+    public string? PaymentData { get; set; }
 }

@@ -18,8 +18,8 @@ public sealed partial class KycDocumentsService
     public Task<MangopayResponse<KYCDocumentResponse>> CreateKycDocumentAsync(string userId, CreateAKYCDocumentRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.KycDocumentsApi.CreateKycDocument(userId, request, _transport.Headers(requestOptions), cancellationToken));
 
-    public Task<MangopayResponse<Dictionary<string, dynamic>>> CreateKycDocumentPageAsync(string userId, string kycDocumentId, UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
-        _transport.SendAsync(_transport.KycDocumentsApi.CreateKycDocumentPage(userId, kycDocumentId, request, _transport.Headers(requestOptions), cancellationToken));
+    public Task<MangopayResponse> CreateKycDocumentPageAsync(string userId, string kycDocumentId, UploadAClientLogoRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
+        _transport.SendEmptyAsync(_transport.KycDocumentsApi.CreateKycDocumentPage(userId, kycDocumentId, request, _transport.Headers(requestOptions), cancellationToken));
 
     public Task<MangopayResponse<KYCDocumentResponse>> SubmitKycDocumentAsync(string userId, string kycDocumentId, SubmitAKYCDocumentRequest? request = null, MangopayRequestOptions? requestOptions = null, CancellationToken cancellationToken = default) =>
         _transport.SendAsync(_transport.KycDocumentsApi.SubmitKycDocument(userId, kycDocumentId, request, _transport.Headers(requestOptions), cancellationToken));

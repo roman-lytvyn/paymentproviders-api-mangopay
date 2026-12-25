@@ -15,7 +15,7 @@ internal interface IMangopayKycDocumentsApi
     Task<ApiResponse<KYCDocumentResponse>> CreateKycDocument(string userId, [Body] CreateAKYCDocumentRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Post("/v2.01/users/{userId}/kyc/documents/{kycDocumentId}/pages")]
-    Task<ApiResponse<Dictionary<string, dynamic>>> CreateKycDocumentPage(string userId, string kycDocumentId, [Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
+    Task<ApiResponse<string>> CreateKycDocumentPage(string userId, string kycDocumentId, [Body] UploadAClientLogoRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
 
     [Put("/v2.01/users/{userId}/kyc/documents/{kycDocumentId}")]
     Task<ApiResponse<KYCDocumentResponse>> SubmitKycDocument(string userId, string kycDocumentId, [Body] SubmitAKYCDocumentRequest? request, [HeaderCollection] IDictionary<string, string> headers, CancellationToken cancellationToken);
