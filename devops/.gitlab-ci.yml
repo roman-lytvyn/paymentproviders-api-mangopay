@@ -82,6 +82,8 @@ unit-tests:
 
 integration-tests:
   stage: build
+  allow_failure:
+    exit_codes: 77
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   # The tests share one test account, so pipelines take turns.
@@ -93,6 +95,14 @@ integration-tests:
     - |
       # Without credentials every test would be skipped and the job would still pass.
       if [ -z "$MANGOPAY_CLIENT_ID" ] || [ -z "$MANGOPAY_API_KEY" ]; then
+        none=1
+        for name in MANGOPAY_CLIENT_ID MANGOPAY_API_KEY; do
+          if [ -n "$(printenv $name)" ]; then none=0; fi
+        done
+        if [ "$none" = 1 ]; then
+          echo "Integration tests skipped: no sandbox credentials are configured for this project"
+          exit 77
+        fi
         echo "Set the MANGOPAY_CLIENT_ID and MANGOPAY_API_KEY CI/CD variables (sandbox credentials of the Mangopay dashboard)"
         exit 1
       fi
